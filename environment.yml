@@ -1,0 +1,8 @@
+name: ai-arabic-text-detection
+
+dependencies:
+  - python
+  - pandas
+  - pip
+  - pip:
+      - datasets
