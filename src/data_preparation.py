@@ -82,3 +82,131 @@ def prepare_dataset(dataset):
     return prepared_data
 
 
+# ============================================================
+# Phase 2: Arabic Text Preprocessing
+# ============================================================
+
+import re
+import nltk
+from nltk.corpus import stopwords
+from nltk.stem.isri import ISRIStemmer
+
+
+# Download the Arabic stopword list if it is not already available
+try:
+    stopwords.words("arabic")
+except LookupError:
+    nltk.download("stopwords")
+
+
+# Load the standard Arabic stopword list
+ARABIC_STOPWORDS = set(stopwords.words("arabic"))
+
+
+def normalize_arabic(text):
+    """
+    Normalize Arabic text by standardizing common Arabic characters,
+    removing tatweel and non-Arabic characters, and normalizing spaces.
+    """
+    text = str(text)
+
+    # Remove tatweel
+    text = re.sub(r"ـ", "", text)
+
+    # Normalize different forms of Alif
+    text = re.sub(r"[إأآٱ]", "ا", text)
+
+    # Normalize Alif Maqsura to Ya
+    text = re.sub(r"ى", "ي", text)
+
+    # Remove non-Arabic characters
+    text = re.sub(
+        r"[^\u0621-\u063A\u0641-\u064A\s]",
+        " ",
+        text
+    )
+
+    # Remove extra spaces
+    text = re.sub(r"\s+", " ", text).strip()
+
+    return text
+
+
+def remove_diacritics(text):
+    """
+    Remove Arabic diacritics (Tashkeel) from text.
+    """
+    arabic_diacritics = re.compile(
+        r"[\u0617-\u061A\u064B-\u0652\u0670]"
+    )
+
+    return re.sub(arabic_diacritics, "", str(text))
+
+
+# Normalize the stopword list using the same normalization
+# applied to the dataset
+NORMALIZED_STOPWORDS = {
+    normalize_arabic(word)
+    for word in ARABIC_STOPWORDS
+}
+
+
+def remove_stopwords(text):
+    """
+    Remove common Arabic stopwords from text.
+    """
+    words = str(text).split()
+
+    filtered_words = [
+        word
+        for word in words
+        if word not in NORMALIZED_STOPWORDS
+    ]
+
+    return " ".join(filtered_words)
+
+
+# Initialize the ISRI Arabic stemmer
+STEMMER = ISRIStemmer()
+
+
+def stem_arabic_text(text):
+    """
+    Apply ISRI stemming to Arabic words.
+    """
+    words = str(text).split()
+
+    stemmed_words = [
+        STEMMER.stem(word)
+        for word in words
+    ]
+
+    return " ".join(stemmed_words)
+
+
+def preprocess_arabic_text(text):
+    """
+    Apply the complete Phase 2 Arabic preprocessing pipeline:
+    normalization, diacritics removal, stopword removal,
+    and ISRI stemming.
+    """
+    text = normalize_arabic(text)
+    text = remove_diacritics(text)
+    text = remove_stopwords(text)
+    text = stem_arabic_text(text)
+
+    return text
+
+
+def add_processed_text(df):
+    """
+    Preserve the original text and create a separate processed_text
+    column containing the preprocessed Arabic text.
+    """
+    processed_df = df.copy()
+
+    processed_df["processed_text"] = processed_df["text"].apply(
+        preprocess_arabic_text
+    )
+
+    return processed_df
