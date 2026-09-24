@@ -1,0 +1,25 @@
+# Python cache files
+__pycache__/
+*.pyc
+
+# Jupyter temporary files
+.ipynb_checkpoints/
+
+# Environment files
+.env
+.venv/
+venv/
+
+# Large dataset files
+data/raw/*
+data/processed/*
+data/external/*
+
+# Keep the folder structure in GitHub
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/external/.gitkeep
+
+# Operating system files
+.DS_Store
+Thumbs.db
