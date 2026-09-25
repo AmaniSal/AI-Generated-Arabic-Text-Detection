@@ -23,7 +23,7 @@ Each row contains one original human-written abstract and four AI-generated abst
 - LLaMA
 - OpenAI
 
-## Phase 1: Project Setup, Data Acquisition, and Data Understanding
+## Phase 1: Project Setup and Data Acquisition
 
 In Phase 1, the following tasks were completed:
 
@@ -33,30 +33,56 @@ In Phase 1, the following tasks were completed:
 - Checked for missing and null values.
 - Checked for empty and whitespace-only text values.
 - Checked for fully duplicated rows.
-- Checked for duplicated text values.
-- Inspected data quality issues and invalid text entries.
+- Assessed data quality and identified invalid text entries.
 - Reshaped the dataset so that each abstract is represented as a separate row.
 - Created binary class labels: `Human` and `AI`.
-- Removed four invalid JAIS-generated entries containing punctuation without actual text.
-- Performed a final data quality check.
+- Checked the distribution of the target variable.
 
-## Data Preparation Results
-
-Before removing invalid entries, reshaping the 8,388 raw rows produced:
+After reshaping, the dataset contained:
 
 - Human-written texts: 8,388
 - AI-generated texts: 33,552
 - Total text instances: 41,940
 
-Four invalid JAIS-generated text entries were identified and removed.
+## Phase 2: Data Preprocessing and Exploratory Data Analysis
 
-The final processed dataset contains:
+### Arabic Text Preprocessing
+
+An Arabic-specific preprocessing pipeline was implemented in `src/data_preparation.py`.
+
+The preprocessing steps include:
+
+- Removal of invalid text entries.
+- Removal of Arabic diacritics (Tashkeel).
+- Arabic text normalization, including normalization of Alif and Alif Maqsura.
+- Removal of non-Arabic characters.
+- Arabic stopword removal using the NLTK Arabic stopword list.
+- Arabic stemming using the ISRI Stemmer.
+
+Four invalid JAIS-generated entries were removed during preprocessing.
+
+After preprocessing, the dataset contains:
 
 - Human-written texts: 8,388
 - AI-generated texts: 33,548
 - Total valid text instances: 41,936
 
-The final processed dataset contains no missing values, empty text values, invalid text entries, or fully duplicated rows.
+The original text is preserved in the `text` column, while the preprocessed version is stored in the `processed_text` column.
+
+### Exploratory Data Analysis (EDA)
+
+Exploratory Data Analysis was conducted to compare linguistic patterns between Human-written and AI-generated texts.
+
+The analysis includes:
+
+- Average word length.
+- Average sentence length.
+- Vocabulary richness using Type-Token Ratio (TTR).
+- Word clouds for Human and AI texts.
+- Frequency distributions of top unigrams and bigrams.
+- Function word usage.
+- Punctuation usage.
+- Frequent term analysis.
 
 ## Repository Structure
 
@@ -69,6 +95,7 @@ AI-Generated-Arabic-Text-Detection/
 │   └── external/
 │
 ├── notebooks/
+│   └── Phase_2_Preprocessing_and_EDA.ipynb
 │
 ├── src/
 │   ├── data_preparation.py
@@ -88,3 +115,4 @@ AI-Generated-Arabic-Text-Detection/
 ├── requirements.txt
 ├── environment.yml
 └── .gitignore
+```
