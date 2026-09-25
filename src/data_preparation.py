@@ -1,6 +1,10 @@
 import pandas as pd
 
 
+# ============================================================
+# Phase 1: Data Preparation
+# ============================================================
+
 # Columns containing the original and AI-generated abstracts
 TEXT_COLUMNS = [
     "original_abstract",
@@ -55,29 +59,13 @@ def add_labels(df):
     return labeled_df
 
 
-def remove_invalid_texts(df):
-    """
-    Remove text entries that contain no Arabic or English letters.
-    """
-    valid_mask = df["text"].str.contains(
-        r"[A-Za-zء-ي]",
-        regex=True,
-        na=False
-    )
-
-    cleaned_df = df[valid_mask].copy()
-    cleaned_df.reset_index(drop=True, inplace=True)
-
-    return cleaned_df
-
 def prepare_dataset(dataset):
     """
-    Apply the complete data preparation pipeline:
-    reshaping, labeling, and removing invalid text entries.
+    Prepare the Phase 1 dataset by reshaping the data
+    and adding the binary class labels.
     """
     prepared_data = reshape_dataset(dataset)
     prepared_data = add_labels(prepared_data)
-    prepared_data = remove_invalid_texts(prepared_data)
 
     return prepared_data
 
@@ -101,6 +89,34 @@ except LookupError:
 
 # Load the standard Arabic stopword list
 ARABIC_STOPWORDS = set(stopwords.words("arabic"))
+
+
+def remove_invalid_texts(df):
+    """
+    Remove text entries that contain no Arabic or English letters.
+    This cleaning step is performed in Phase 2.
+    """
+    valid_mask = df["text"].str.contains(
+        r"[A-Za-zء-ي]",
+        regex=True,
+        na=False
+    )
+
+    cleaned_df = df[valid_mask].copy()
+    cleaned_df.reset_index(drop=True, inplace=True)
+
+    return cleaned_df
+
+
+def remove_diacritics(text):
+    """
+    Remove Arabic diacritics (Tashkeel) from text.
+    """
+    arabic_diacritics = re.compile(
+        r"[\u0617-\u061A\u064B-\u0652\u0670]"
+    )
+
+    return re.sub(arabic_diacritics, "", str(text))
 
 
 def normalize_arabic(text):
@@ -130,17 +146,6 @@ def normalize_arabic(text):
     text = re.sub(r"\s+", " ", text).strip()
 
     return text
-
-
-def remove_diacritics(text):
-    """
-    Remove Arabic diacritics (Tashkeel) from text.
-    """
-    arabic_diacritics = re.compile(
-        r"[\u0617-\u061A\u064B-\u0652\u0670]"
-    )
-
-    return re.sub(arabic_diacritics, "", str(text))
 
 
 # Normalize the stopword list using the same normalization
@@ -187,11 +192,11 @@ def stem_arabic_text(text):
 def preprocess_arabic_text(text):
     """
     Apply the complete Phase 2 Arabic preprocessing pipeline:
-    normalization, diacritics removal, stopword removal,
+    diacritics removal, normalization, stopword removal,
     and ISRI stemming.
     """
-    text = normalize_arabic(text)
     text = remove_diacritics(text)
+    text = normalize_arabic(text)
     text = remove_stopwords(text)
     text = stem_arabic_text(text)
 
@@ -200,10 +205,10 @@ def preprocess_arabic_text(text):
 
 def add_processed_text(df):
     """
-    Preserve the original text and create a separate processed_text
-    column containing the preprocessed Arabic text.
+    Remove invalid text entries, preserve the original valid text,
+    and create a separate processed_text column.
     """
-    processed_df = df.copy()
+    processed_df = remove_invalid_texts(df)
 
     processed_df["processed_text"] = processed_df["text"].apply(
         preprocess_arabic_text
