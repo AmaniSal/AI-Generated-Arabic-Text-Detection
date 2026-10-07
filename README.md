@@ -29,6 +29,7 @@ In Phase 1, the following tasks were completed:
 
 - Created and organized the GitHub repository.
 - Loaded the dataset directly from Hugging Face using the `datasets` library.
+- Saved the original untouched dataset splits in `data/raw/`.
 - Inspected the dataset splits, columns, and data types.
 - Checked for missing and null values.
 - Checked for empty and whitespace-only text values.
@@ -91,10 +92,17 @@ AI-Generated-Arabic-Text-Detection/
 │
 ├── data/
 │   ├── raw/
+│   │   ├── by_polishing.csv
+│   │   ├── from_title.csv
+│   │   └── from_title_and_content.csv
+│   │
 │   ├── processed/
+│   │   └── phase2_processed_arabic_abstracts.csv
+│   │
 │   └── external/
 │
 ├── notebooks/
+│   ├── Phase1_Data_Preparation.ipynb
 │   └── Phase_2_Preprocessing_and_EDA.ipynb
 │
 ├── src/
@@ -109,10 +117,5 @@ AI-Generated-Arabic-Text-Detection/
 │   ├── figures/
 │   └── presentations/
 │
-├── docs/
-│
-├── README.md
-├── requirements.txt
-├── environment.yml
-└── .gitignore
+└── README.md
 ```
