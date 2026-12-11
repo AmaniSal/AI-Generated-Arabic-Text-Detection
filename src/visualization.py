@@ -1,8 +1,8 @@
-
 import pandas as pd
 import matplotlib.pyplot as plt
 from wordcloud import WordCloud
 from sklearn.feature_extraction.text import CountVectorizer
+from sklearn.metrics import ConfusionMatrixDisplay
 
 # Phase 1: Class Distribution
 
@@ -70,4 +70,17 @@ def plot_function_words(df):
     plt.title("Average Function Words: Human vs AI")
     plt.xlabel("Class")
     plt.ylabel("Average Count")
+    plt.show()
+
+    # Phase 4: Model Evaluation
+
+# Confusion Matrix
+def plot_confusion_matrix(y_true, y_pred, model_name):
+    ConfusionMatrixDisplay.from_predictions(
+        y_true, y_pred,
+        labels=["Human", "AI"],
+        cmap="Blues"
+    )
+
+    plt.title(model_name)
     plt.show()
