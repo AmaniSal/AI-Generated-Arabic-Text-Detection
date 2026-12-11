@@ -153,13 +153,17 @@ These results are based on the dataset used in this project.
 
 ### Saved Models
 
-The trained models and scaler were saved locally in the `models` folder:
+The trained models and scaler are saved in the `models` folder:
 
 - `logistic_regression.pkl`
-- `random_forest.pkl`
+- `random_forest_compressed.pkl`
 - `svm.pkl`
 - `bert_mlp_model.pkl`
 - `scaler.pkl`
+
+The Random Forest model was compressed to reduce its file size.
+The compressed model was tested and produced the same predictions
+as the original model.
 
 ## Tools and Libraries
 
@@ -230,12 +234,21 @@ AI-Generated-Arabic-Text-Detection/
 │   └── utils.py
 │
 ├── models/
+│   ├── logistic_regression.pkl
+│   ├── random_forest_compressed.pkl
+│   ├── svm.pkl
+│   ├── bert_mlp_model.pkl
+│   └── scaler.pkl
 │
 ├── reports/
 │   ├── figures/
 │   └── presentations/
 │
+├── requirements.txt
+├── environment.yml
+├── .gitignore
 └── README.md
 ```
+Note: The raw and processed datasets and BERT embeddings
+are stored locally and are not included in the GitHub repository.
 
-Note: The processed datasets and BERT embeddings shown above are stored locally.
