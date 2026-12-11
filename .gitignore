@@ -10,6 +10,9 @@ __pycache__/
 .venv/
 venv/
 
+# Hugging Face cache
+hf_cache/
+
 # Large dataset files
 data/raw/*
 data/processed/*
