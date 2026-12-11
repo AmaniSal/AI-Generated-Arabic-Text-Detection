@@ -165,6 +165,27 @@ The Random Forest model was compressed to reduce its file size.
 The compressed model was tested and produced the same predictions
 as the original model.
 
+## Phase 5: Analysis, Interpretation and Final Reporting
+
+### Feature Importance
+
+Permutation Importance was used to analyze the five
+features using the SVM model and validation data.
+
+| Feature | Importance |
+|---|---:|
+| Total Characters | 0.225162 |
+| Singular Words | 0.192600 |
+| Adjectives | 0.041735 |
+| Average Syllables per Word | 0.030299 |
+| Entity Density | 0.000112 |
+
+Total characters and singular words were the most
+important features for the SVM model.
+
+The results and visualization were saved in the
+reports folder.
+
 ## Tools and Libraries
 
 - Python
@@ -198,6 +219,7 @@ The notebooks and Python source files are available in this repository. The orig
 
 ## Repository Structure
 
+
 ```
 AI-Generated-Arabic-Text-Detection/
 │
@@ -225,7 +247,8 @@ AI-Generated-Arabic-Text-Detection/
 │   ├── Phase_2_Preprocessing_and_EDA.ipynb
 │   ├── Phase3_Feature_Engineering.ipynb
 │   ├── Phase4_Modeling_and_Evaluation.ipynb
-│   └── Phase4_BERT_Deep_Learning.ipynb
+│   ├── Phase4_BERT_Deep_Learning.ipynb
+│   └── Phase5_Analysis_and_Interpretation.ipynb
 │
 ├── src/
 │   ├── data_preparation.py
@@ -241,7 +264,9 @@ AI-Generated-Arabic-Text-Detection/
 │   └── scaler.pkl
 │
 ├── reports/
+│   ├── feature_importance.csv
 │   ├── figures/
+│   │   └── feature_importance.png
 │   └── presentations/
 │
 ├── requirements.txt
@@ -249,6 +274,6 @@ AI-Generated-Arabic-Text-Detection/
 ├── .gitignore
 └── README.md
 ```
+
 Note: The raw and processed datasets and BERT embeddings
 are stored locally and are not included in the GitHub repository.
-
